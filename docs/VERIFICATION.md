@@ -108,3 +108,24 @@ I rewrote the README and handoff in my voice, expanded the CSS/React/shared serv
 - Final integrated story accounting, contributions, report export, 3–5 minute recording and Brightspace upload.
 
 **Verified story count: 3/10 (30%) — US-01, US-02, US-08.** US-03 stays Incomplete because signed PDF opening is missing. Seeded assignments/forms/PDF records do not count as HR workflows. This foundation alone falls below M4's 60% threshold.
+
+## Lucille's Milestone 4 work — December 1, 2026
+
+Implemented US-03/07 (UI-06/09): employee completed-review results and authorized signed-PDF upload/download.
+
+### Implementation
+
+- Added the employee result page's PDF availability state.
+- Added HR-only PDF uploads with file validation and duplicate-upload protection.
+- Added access-controlled PDF retrieval for employees and authorized managers.
+- Stored uploaded PDF bytes in MongoDB so uploaded files are available across laptops.
+- Updated the `SignedPDF` model and added a route-specific 14 MB JSON body limit for PDF uploads.
+
+### Verification
+
+- `npm run format`: completed.
+- `npm test`: **41 passed, 0 failed**.
+- `npm run build`: passed.
+- Manual browser check: HR uploaded a PDF successfully, and the employee logged in and opened it.
+- PDF server tests: all 8 passed, covering upload, download, permissions, invalid uploads, and duplicate protection.
+- `npm run test:browser`: 9 passed, 2 failed; manual PDF upload/download verification and all PDF server tests passed.

@@ -45,9 +45,23 @@ export default function EmployeeResults() {
                 {review.completedBy.name} · {new Date(review.completedAt).toLocaleDateString()}
               </p>
             </div>
-            <Link className="button" to={`/reviews/${review._id}`}>
-              Read result
-            </Link>
+            <div>
+              <Link className="button" to={`/reviews/${review._id}`}>
+                Read result
+              </Link>{" "}
+              {review.hasPdf ? (
+                <a
+                  className="button"
+                  href={`/api/reviews/${review._id}/pdf`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open PDF
+                </a>
+              ) : (
+                <span className="pill">No PDF attached</span>
+              )}
+            </div>
           </section>
         ))
       )}

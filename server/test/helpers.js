@@ -78,6 +78,16 @@ export class Session {
     if (data.csrfToken) this.csrf = data.csrfToken;
     return data;
   }
+
+  async download(route, expected = 200) {
+    const response = await fetch(this.fixture.url + route, {
+      headers: { Cookie: this.cookie },
+    });
+    const bytes = Buffer.from(await response.arrayBuffer());
+    assert.equal(response.status, expected, `GET ${route}: ${bytes.toString().slice(0, 100)}`);
+    return { response, bytes };
+  }
+
   async login(email = "matt.manager@example.test", password = DEMO_PASSWORD) {
     await this.request("GET", "/auth/session");
     return this.request("POST", "/auth/login", { email, password });
