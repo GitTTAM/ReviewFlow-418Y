@@ -3,11 +3,11 @@
   "mvp": [
     { "id": "US-01", "role": "manager", "status": "Complete", "evidence": ["server/test/workflow.test.js", "client/test/workflow.spec.js"] },
     { "id": "US-02", "role": "manager", "status": "Complete", "evidence": ["server/test/workflow.test.js", "client/test/workflow.spec.js"] },
-    { "id": "US-03", "role": "employee", "status": "Incomplete", "remaining": "Optional signed PDF opening is not implemented." },
+    { "id": "US-03", "role": "employee", "status": "Complete", "evidence": ["server/test/employee-pdf.test.js", "client/test/employee-pdf.spec.js", "server/test/workflow.test.js", "client/test/workflow.spec.js"] },
     { "id": "US-04", "role": "manager", "status": "Complete", "evidence": ["server/test/dashboard.test.js", "client/test/dashboard.spec.js"] },
     { "id": "US-05", "role": "hr", "status": "Incomplete", "remaining": "Real form creation UI and atomic persistence." },
     { "id": "US-06", "role": "hr", "status": "Complete", "evidence": ["server/test/assignments.test.js", "client/test/assignments.spec.js"] },
-    { "id": "US-07", "role": "hr", "status": "Incomplete", "remaining": "Real PDF upload and authorized download." },
+    { "id": "US-07", "role": "hr", "status": "Complete", "evidence": ["server/test/employee-pdf.test.js", "client/test/employee-pdf.spec.js"] },
     { "id": "US-08", "role": "all", "status": "Complete", "evidence": ["server/test/workflow.test.js", "client/test/workflow.spec.js"] },
     { "id": "US-09", "role": "hr", "status": "Incomplete", "remaining": "Form editing and preservation on failed saves." },
     { "id": "US-10", "role": "hr", "status": "Complete", "evidence": ["server/test/assignments.test.js", "client/test/assignments.spec.js"], "decision": "Saved drafts carry over; old manager loses access and stale versions cannot save." }

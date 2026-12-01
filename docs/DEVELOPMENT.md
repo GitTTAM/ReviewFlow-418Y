@@ -85,7 +85,7 @@ I use this read-only connection check after packages are installed:
 npm run check:shared
 ```
 
-It reads the migration marker and account/review counts. It never seeds, migrates, or resets the database, and it keeps connection details out of its output. After it passes, use the README walkthroughs to check the review editor, dashboard, and assignments.
+It reads the migration marker and account/review counts. It never seeds, migrates, or resets the database, and it keeps connection details out of its output. After it passes, use the README walkthroughs to check the review editor, dashboard, assignments, and employee results. I use a separate local demo for upload tests.
 
 I run the first database setup once, with database-scoped `readWrite` and `dbAdmin` privileges so the migration can create indexes and validators:
 
@@ -99,7 +99,7 @@ Shared changes affect the whole team, including completing and locking a review.
 
 All five database logins have been verified from my current network. Each laptop still needs its public IP approved in Atlas. From the laptop being added, I open **Database & Network Access > IP Access List > Add IP Address > Add My Current IP Address**, then save. `ipconfig` shows private network addresses; those are not the public address Atlas needs. Missing public addresses stay pending. I don't add `0.0.0.0/0` as a substitute.
 
-PDF storage is still separate: the `SignedPDF` record doesn't upload the file's bytes to Atlas. Lucille's PDF feature will need shared file storage if downloads must work across laptops.
+New PDF uploads save their bytes and metadata together in the `SignedPDF` MongoDB record. That makes new files available to authorized users through Atlas without copying a laptop's files. The upload limit is 10 MB, with one PDF per completed review. Older local sample records still use a private file path; their downloads need that file on the app's laptop. A missing legacy file returns 404. I haven't run a PDF upload check across two physical laptops; the isolated API/browser tests cover the new MongoDB storage and authorized download.
 
 ## Manual development setup
 

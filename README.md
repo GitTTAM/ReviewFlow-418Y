@@ -2,9 +2,9 @@
 
 I put together this foundation for our Team 02 project in ICSI 418Y. My part covers signing in, saving drafts, and completing a review. Once a manager finishes a review, the employee can read it right away.
 
-Govinda's assigned-review dashboard and Ahmet's assignment/reassignment screens are now on `main`. [Our task cards](docs/TEAM_HANDOFF.md) show what's working, what still needs work, and which tests I want us to keep passing.
+Govinda's dashboard, Ahmet's assignment/reassignment screens, and Lucille's employee results and PDF upload/download are now on `main`. I put everyone's next steps in [our task cards](docs/TEAM_HANDOFF.md).
 
-**I've verified 6 of our 10 MVP stories:** US-01, US-02, US-04, US-06, US-08, and US-10. Form creation/editing and the full employee/PDF workflow still need to be finished on `main`.
+**I've verified 8 of our 10 MVP stories:** US-01, US-02, US-03, US-04, US-06, US-07, US-08, and US-10. Form creation and editing (US-05/09) still need to be finished.
 
 ## Start the app with one button
 
@@ -57,10 +57,10 @@ Every demo account uses **`ReviewFlow!2026`** as its password. I used fictional 
 | `matt.manager@example.test` | Manager | My demo manager account: Jordan's unfinished review, plus my own completed result. |
 | `riley.manager@example.test` | Manager | Jamie's unfinished review. Use this to test another manager's access. |
 | `empty.manager@example.test` | Manager | No assignments, so you can check the dashboard's empty state. |
-| `hr@example.test` | HR | Working assignment/reassignment screen and the review-form starting screen. |
+| `hr@example.test` | HR | Assign/reassign reviews, upload PDFs to completed reviews, and open the review-form starting screen. |
 | `jordan.employee@example.test` | Employee | No result until I finish Jordan's review using the manager account. |
 | `casey.employee@example.test` | Employee | A completed review without a PDF. |
-| `taylor.employee@example.test` | Employee | A completed review with a fictional sample PDF record. Download still needs work. |
+| `taylor.employee@example.test` | Employee | A completed review with a fictional sample PDF you can open. |
 | `jamie.employee@example.test` | Employee | An unfinished review assigned to Riley. |
 
 ## Try my review workflow
@@ -86,6 +86,17 @@ Review IDs change after a reset. Use **Home > Open review** to find the right on
 
 Shared demo records may have changed since seeding. Pick an employee without an active review; keep team records intact.
 
+## Try employee results and PDFs
+
+I use a separate local demo for upload tests so I don't change the team's shared reviews.
+
+1. Sign in as **Taylor**, click **My results**, then **Open PDF** to try the sample download. **Read result** shows the completed answers, reviewer, and date.
+2. Sign in as **Casey** and open **My results**. The completed review is readable with **No PDF attached**.
+3. Sign in as **HR**, open **Assignments**, and click **Read review** beside Casey's **Completed** review. Choose a fictional PDF under 10 MB and click **Upload PDF**. Wait for **PDF uploaded.**, then click **Open signed PDF**.
+4. Sign back in as **Casey**. **My results > Open PDF** now opens the uploaded file. Another employee's direct link should be denied.
+
+Only HR can upload, and only after completion. Each review allows one PDF. New uploads are saved in MongoDB, so the file is available through the shared database too. Completed answers stay locked.
+
 ## Where our parts stand
 
 | Person | What I need us to work on | First file |
@@ -94,7 +105,7 @@ Shared demo records may have changed since seeding. Pick an employee without an 
 | Tasfiah | Create and edit review forms. | `client/src/pages/FormBuilder.jsx` |
 | Ahmet | Assignment/reassignment works. Keep validation, draft carryover, and access checks passing. | `client/src/pages/Assignments.jsx` |
 | Govinda | Dashboard works. Keep the list, empty, retry, denied, and timing checks passing. | `client/src/pages/ManagerDashboard.jsx` |
-| Lucille | Expand the employee result page and add authorized PDFs. | `client/src/pages/EmployeeResults.jsx` |
+| Lucille | Employee results and PDFs work. Keep upload, download, failure, and access checks passing. | `client/src/pages/EmployeeResults.jsx` |
 
 I wrote the full instructions and follow-up Codex prompts in [TEAM_HANDOFF.md](docs/TEAM_HANDOFF.md). I also left a [demo outline](docs/DEMO_OUTLINE.md) and [verification notes](docs/VERIFICATION.md).
 
@@ -121,7 +132,7 @@ npm run test:browser
 npm run test:launcher
 ```
 
-The API tests check saving, permissions, and failed transactions. The browser tests walk through my review flow. The launcher tests use their own ports and database folder. None of these reset your normal demo database.
+The latest API run passed **43 tests**, and the browser run passed **11**. They cover my review flow, the dashboard, assignments, employee results, and PDFs, including failed saves and access checks. The build and formatting check passed too. The launcher tests use their own ports and database folder. None of these reset your normal demo database.
 
 I've recorded the verified results in [VERIFICATION.md](docs/VERIFICATION.md). If you're using my existing test browser on this machine, use the command in [DEVELOPMENT.md](docs/DEVELOPMENT.md#using-my-existing-test-browser).
 

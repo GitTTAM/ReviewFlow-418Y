@@ -2,6 +2,19 @@
 
 I kept ReviewFlow in `418Y Review flow` and left the PA4 reference source alone. These checks cover the MERN app. I keep `matt/reviewflow-work` as my personal branch and update `main` with the verified changes.
 
+## December 1, 2026 — employee results and PDFs on main
+
+I merged Lucille's PR #3 into `main` as `f2a44ba`, then synced `matt/reviewflow-work`. I left classmates' branches untouched and kept my existing verification file during conflict resolution. The results below come from my checks of the integrated code.
+
+- `npm test`: **43 passed, 0 failed**. PDF cases cover employee result states, private downloads, HR-only completed-review upload, invalid/oversized files, duplicate attachments, and failed storage leaving the review and attachment unchanged. Existing manager, dashboard, and assignment tests also passed.
+- `npm run test:browser`: **11 passed, 0 failed**. I checked empty/no-PDF/with-PDF results, manager-own-result access, HR upload, invalid files, a failed upload followed by retry, and an unrelated employee's denied link. The manager-to-employee walkthrough still passes.
+- I hid the PDF section on unfinished reviews. The server also rejects unfinished uploads. New uploads save bytes and metadata together in MongoDB; existing local sample files remain supported.
+- `npm run build`, `npm run format:check`, and `git diff --check` passed. The credential scan found no matches in tracked history, staged changes, or shareable source. Tests used isolated local databases and left shared Atlas records alone.
+
+I checked US-03 against M2: employees can read their completed answers, reviewer, and date with or without a PDF; answers stay locked, drafts stay private, and other employees' review/PDF links are denied. US-07 also meets M2: HR uploads only after completion, HR and the employee can open the file, and invalid files or failed storage leave nothing added. That brings the verified count to **8/10 (80%)**. Only US-05/09 form creation and editing remain. Stretch stories are excluded.
+
+The earlier entries below describe checks before this merge. I still need the manual browser/accessibility pass, a real two-laptop PDF check, and the final submission recording; the automated checks do not replace those.
+
 ## December 1, 2026 — dashboard and assignments on main
 
 Govinda's dashboard was merged in PR #1 (`049b14a`), and Ahmet's assignment/reassignment workflow was merged in PR #2 (`9f54352`). I kept both implementations and checked them together with the original review workflow.
@@ -118,7 +131,7 @@ I rewrote the README and handoff in my voice, expanded the CSS/React/shared serv
 - Complete keyboard-only workflow, visible focus/error-link order, screen reader behavior, and small-screen usability inspection.
 - Real elapsed 15-minute idle session per role. Automated clock tests prove code paths, not a wall-clock waiting trial.
 - Dashboard timing over the actual shared network and a manual keyboard/screen-reader pass. The isolated NFR-03 API timing check now passes.
-- Teammate acceptance tests for form CRUD and PDF upload/download. The dashboard and assignment/reassignment suites now pass; no production upload path exists on `main` yet.
+- Teammate acceptance tests for form creation/editing. Employee/PDF API and browser suites now pass; I still need to check PDF viewing in Chrome, Firefox, and Edge and verify a new upload across two physical laptops.
 - Final integrated story accounting, contributions, report export, 3–5 minute recording and Brightspace upload.
 
-**Current verified story count: 6/10 (60%) — US-01, US-02, US-04, US-06, US-08, US-10.** US-03 stays Incomplete because signed PDF opening is missing on `main`. Real HR assignment/reassignment now works; seeded forms and PDF records still do not prove those remaining features.
+**Current verified story count: 8/10 (80%) — US-01, US-02, US-03, US-04, US-06, US-07, US-08, US-10.** US-05 and US-09 remain Incomplete. Real PDF upload/download now works; seeded forms still do not prove form creation or editing.
