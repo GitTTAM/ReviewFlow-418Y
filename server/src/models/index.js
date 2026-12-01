@@ -71,7 +71,8 @@ const pdfSchema = new Schema(
   {
     review: { ...ref("Review"), unique: true },
     originalName: { type: String, required: true },
-    storagePath: { type: String, required: true },
+    storagePath: { type: String },
+    data: { type: Buffer, select: false },
     uploadedBy: ref("User"),
   },
   options,

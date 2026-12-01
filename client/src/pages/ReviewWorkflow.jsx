@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { apiRequest, getReview, saveReview } from "../api.js";
 import { AccessDenied, ErrorState, useAuth } from "../App.jsx";
+import PdfSection from "./PdfSection.jsx";
 
 export function Login() {
   const { setUser, expired, setExpired } = useAuth();
@@ -343,6 +344,7 @@ export function ReviewEditor() {
 }
 export function ReviewResult() {
   const { id } = useParams();
+  const { user } = useAuth();
   const [data, setData] = useState(null),
     [error, setError] = useState(null);
   async function load() {
@@ -402,14 +404,14 @@ export function ReviewResult() {
           </article>
         ))}
       </section>
-      <section className="card">
-        <h2>Signed PDF</h2>
-        <p>
-          {pdf
-            ? "Fictional sample PDF record present. Authorized download is Lucille's remaining task."
-            : "No signed PDF attached. The completed review above is available now."}
-        </p>
-      </section>
+      {review.status === "Completed" && (
+        <PdfSection
+          reviewId={review._id}
+          hasPdf={Boolean(pdf)}
+          canUpload={user?.role === "hr"}
+          onUploaded={load}
+        />
+      )}
     </>
   );
 }

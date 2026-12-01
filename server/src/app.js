@@ -47,6 +47,7 @@ export function createApp({
   app.get("/api/health", (req, res) =>
     res.json({ message: "ReviewFlow API running", workspaceId: WORKSPACE_ID }),
   );
+  app.use("/api/reviews/:id/pdf", express.json({ limit: "14mb" }));
   app.use("/api", express.json({ limit: "256kb" }));
   app.use(
     "/api",
