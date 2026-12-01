@@ -1,12 +1,26 @@
-# Verification record — November 22, 2026
+# Verification record
 
 I kept ReviewFlow in `418Y Review flow` and left the PA4 reference source alone. These checks cover the MERN app. I keep `matt/reviewflow-work` as my personal branch and update `main` with the verified changes.
+
+## December 1, 2026 — dashboard and assignments on main
+
+Govinda's dashboard was merged in PR #1 (`049b14a`), and Ahmet's assignment/reassignment workflow was merged in PR #2 (`9f54352`). I kept both implementations and checked them together with the original review workflow.
+
+- `npm test`: **34 passed, 0 failed**. This includes real HR assignment, missing fields, self-review, duplicates, HR-only access, reassignment, draft carryover, old-manager denial, stale versions, and completed-review protection.
+- The dashboard checks cover own-only lists, readable names/statuses, an empty manager, read failure/retry, role denial, and another manager's direct link. The NFR-03 check passed: a list of 50 reviews loaded 20 times, with at least 19 requests below two seconds, against an isolated local replica set.
+- `npm run test:browser`: **9 passed, 0 failed** after fixing a test timing issue. The assignment test took its starting row count before the asynchronous list loaded; I made it wait for **Current reviews** first. The app's assignment behavior is unchanged.
+- `npm run build` passed. I also applied the existing formatter to the new dashboard JSX and browser cases so the shared formatting check stays usable.
+- README now shows the completed dashboard and assignment screens and no longer has the two-laptop walkthrough. I updated the task cards, demo outline, and story status to match. The shared setup and read-only connection check remain available.
+
+I verified the M2 acceptance criteria for **US-01, US-02, US-04, US-06, US-08, and US-10: 6/10 MVP stories (60%)**. Form creation/editing and the full employee/PDF stories remain incomplete on `main`. Stretch stories stay separate. Tests used isolated data; I did not reset or reassign the team's shared records.
+
+## Earlier checks — November 22, 2026
 
 For the original foundation check, I reset the demo and verified Jordan's Assigned/version 0 review with four questions and the initial note. The production-server sign-in check returned HTTP 200 and the correct manager/employee. I now provide `start_platform.bat` and `clear_platform_ports.bat` for everyday use. The later launcher checks used separate ports and data folders; I left the existing manually started app on port 5050 and its database alone.
 
 ## Shared database launcher
 
-### Latest connection and two-laptop preparation
+### Connection and two-laptop preparation
 
 I added `npm run check:shared`. It passed against live Atlas: the migration is present, with **8 fictional app accounts and 5 reviews**. The command only reads data. Its local-mode, missing-connection, and wrong-database error checks also passed without exposing credentials.
 
@@ -103,8 +117,8 @@ I rewrote the README and handoff in my voice, expanded the CSS/React/shared serv
 - Latest Chrome, Firefox and Edge compatibility; automated run used existing Chromium headless shell, not all latest browsers.
 - Complete keyboard-only workflow, visible focus/error-link order, screen reader behavior, and small-screen usability inspection.
 - Real elapsed 15-minute idle session per role. Automated clock tests prove code paths, not a wall-clock waiting trial.
-- NFR-03: 50 assigned reviews, 20 dashboard loads, 19 under two seconds. Dashboard is not built yet.
-- Teammate acceptance tests for form CRUD, assignment/reassignment, dashboard, PDF upload/download. No production upload path currently exists.
+- Dashboard timing over the actual shared network and a manual keyboard/screen-reader pass. The isolated NFR-03 API timing check now passes.
+- Teammate acceptance tests for form CRUD and PDF upload/download. The dashboard and assignment/reassignment suites now pass; no production upload path exists on `main` yet.
 - Final integrated story accounting, contributions, report export, 3–5 minute recording and Brightspace upload.
 
-**Verified story count: 3/10 (30%) — US-01, US-02, US-08.** US-03 stays Incomplete because signed PDF opening is missing. Seeded assignments/forms/PDF records do not count as HR workflows. This foundation alone falls below M4's 60% threshold.
+**Current verified story count: 6/10 (60%) — US-01, US-02, US-04, US-06, US-08, US-10.** US-03 stays Incomplete because signed PDF opening is missing on `main`. Real HR assignment/reassignment now works; seeded forms and PDF records still do not prove those remaining features.

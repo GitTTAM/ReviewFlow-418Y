@@ -10,6 +10,8 @@ async function signInAsHR(page) {
   await expect(page).not.toHaveURL(/\/login$/);
   await page.goto("/hr/assignments");
   await expect(page.getByRole("heading", { name: "Review assignments." })).toBeVisible();
+  // The page heading appears before the asynchronous review list is ready.
+  await expect(page.getByRole("heading", { name: "Current reviews", exact: true })).toBeVisible();
 }
 
 test("US-06 / UI-05: missing choices and duplicates show errors and keep the choices", async ({

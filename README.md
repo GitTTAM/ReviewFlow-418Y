@@ -2,9 +2,9 @@
 
 I put together this foundation for our Team 02 project in ICSI 418Y. My part covers signing in, saving drafts, and completing a review. Once a manager finishes a review, the employee can read it right away.
 
-I left each of you a separate starting screen and backend route for your part. [Start with your task card](docs/TEAM_HANDOFF.md) for the files, account, first change, and tests I want you to use.
+Govinda's assigned-review dashboard and Ahmet's assignment/reassignment screens are now on `main`. [Our task cards](docs/TEAM_HANDOFF.md) show what's working, what still needs work, and which tests I want us to keep passing.
 
-**I've verified 3 of our 10 MVP stories:** US-01, US-02, and US-08. We need at least 6 for Milestone 4. The sample forms and assignments let us try the app, but they don't count as finished HR features.
+**I've verified 6 of our 10 MVP stories:** US-01, US-02, US-04, US-06, US-08, and US-10. Form creation/editing and the full employee/PDF workflow still need to be finished on `main`.
 
 ## Start the app with one button
 
@@ -24,9 +24,9 @@ When you're done, double-click **`clear_platform_ports.bat`**. It stops this pro
 
 If you change React or CSS, use **Clear Ports**, then **Start** to rebuild and see your changes. I put the optional setup for live updates in [DEVELOPMENT.md](docs/DEVELOPMENT.md#manual-development-setup).
 
-## Moving to another laptop
+## Shared database setup
 
-Download and extract the project. Don't copy `.local` or `node_modules` from another computer.
+Use a current copy of the project. Keep `.local` and `node_modules` out of transfers.
 
 **For our shared Atlas database:**
 
@@ -35,6 +35,8 @@ Download and extract the project. Don't copy `.local` or `node_modules` from ano
 3. Double-click **`start_platform.bat`**. If an older copy is running, use **Clear Ports** first.
 
 `.env` holds your working connection and stays out of Git. `.env.example` is just a template; leave real passwords out of it. Use the demo accounts below to sign into the app, not your Atlas database username.
+
+If the connection needs checking, run `npm run check:shared` in PowerShell after Start has installed the packages. It checks the database without changing reviews.
 
 **For a separate local demo:** just double-click **`start_platform.bat`**. It creates its own fictional accounts. These local answers won't appear on other laptops.
 
@@ -46,25 +48,6 @@ If a local database won't start and you only need the fictional demo:
 
 This doesn't recover old answers. If you need them, keep your original database and recovery copy; see [recovery details](docs/DEVELOPMENT.md#when-the-local-database-wont-start). Normal Start keeps saved work.
 
-## Check that both laptops share the same reviews
-
-I added a read-only check you can run in PowerShell after Start has installed the packages:
-
-```powershell
-npm run check:shared
-```
-
-You should see **PASS: connected to shared database reviewflow_team**. If it says local demo, fix `.env`. If it cannot connect, check your private connection details and approved public IP. The check doesn't change any reviews.
-
-For the actual two-laptop test:
-
-1. Start the app on both laptops. On each, sign in as `matt.manager@example.test` and click **Open review**.
-2. On the first laptop, add a short note such as **Two laptop test** and click **Save draft**.
-3. Refresh the review on the second laptop. The same note should appear. Make another small change there, save, then refresh the first laptop.
-4. Use **Clear Ports** on the first laptop. The second laptop should still work. Start the first again and check that the saved note is still there.
-
-I leave the review unfinished for this check so the next person can keep testing. Completing it locks it for everyone. Refresh before saving if someone else has edited the same review.
-
 ## Accounts you can use
 
 Every demo account uses **`ReviewFlow!2026`** as its password. I used fictional people and feedback for all the sample data.
@@ -73,8 +56,8 @@ Every demo account uses **`ReviewFlow!2026`** as its password. I used fictional 
 | --- | --- | --- |
 | `matt.manager@example.test` | Manager | My demo manager account: Jordan's unfinished review, plus my own completed result. |
 | `riley.manager@example.test` | Manager | Jamie's unfinished review. Use this to test another manager's access. |
-| `empty.manager@example.test` | Manager | No assignments, so you can build the empty dashboard state. |
-| `hr@example.test` | HR | The form and assignment starting screens. |
+| `empty.manager@example.test` | Manager | No assignments, so you can check the dashboard's empty state. |
+| `hr@example.test` | HR | Working assignment/reassignment screen and the review-form starting screen. |
 | `jordan.employee@example.test` | Employee | No result until I finish Jordan's review using the manager account. |
 | `casey.employee@example.test` | Employee | A completed review without a PDF. |
 | `taylor.employee@example.test` | Employee | A completed review with a fictional sample PDF record. Download still needs work. |
@@ -95,14 +78,22 @@ For the privacy check, I want you to use another browser or a private window. Be
 
 Review IDs change after a reset. Use **Home > Open review** to find the right one.
 
-## Where I need each of you to start
+## Try the dashboard and assignments
 
-| Person | What I need you to build | First file |
+1. Sign in as a manager and click **Assigned reviews**. You should see only that manager's reviews, with employee names, statuses, and working review links. The empty-manager account shows **No assigned reviews**.
+2. Sign in as HR and click **Assignments**. Pick an employee, manager, and form, then click **Assign review**. In a fresh local demo, Casey is available for a new review. The chosen manager should see it as **Assigned**.
+3. As HR, choose a different manager beside an unfinished review and click **Reassign**. It moves to the new manager's list. Saved draft answers carry over, and the old manager loses access.
+
+Shared demo records may have changed since seeding. Pick an employee without an active review; keep team records intact.
+
+## Where our parts stand
+
+| Person | What I need us to work on | First file |
 | --- | --- | --- |
 | My part | Keep the sign-in and manager review workflow working. | `client/src/pages/ReviewWorkflow.jsx` |
 | Tasfiah | Create and edit review forms. | `client/src/pages/FormBuilder.jsx` |
-| Ahmet | Assign and reassign reviews. | `client/src/pages/Assignments.jsx` |
-| Govinda | Build the assigned-review dashboard and its error/empty states. | `client/src/pages/ManagerDashboard.jsx` |
+| Ahmet | Assignment/reassignment works. Keep validation, draft carryover, and access checks passing. | `client/src/pages/Assignments.jsx` |
+| Govinda | Dashboard works. Keep the list, empty, retry, denied, and timing checks passing. | `client/src/pages/ManagerDashboard.jsx` |
 | Lucille | Expand the employee result page and add authorized PDFs. | `client/src/pages/EmployeeResults.jsx` |
 
 I wrote the full instructions and follow-up Codex prompts in [TEAM_HANDOFF.md](docs/TEAM_HANDOFF.md). I also left a [demo outline](docs/DEMO_OUTLINE.md) and [verification notes](docs/VERIFICATION.md).

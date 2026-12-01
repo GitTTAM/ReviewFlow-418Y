@@ -78,7 +78,9 @@ export default function ManagerDashboard() {
                     <tr key={review._id}>
                       <td>{review.employeeName}</td>
                       <td>{review.formName}</td>
-                      <td><span className="pill">{review.status}</span></td>
+                      <td>
+                        <span className="pill">{review.status}</span>
+                      </td>
                       <td>
                         <Link
                           to={`/reviews/${review._id}${completed ? "" : "/edit"}`}

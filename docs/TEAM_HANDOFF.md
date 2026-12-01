@@ -1,10 +1,10 @@
 # What I need each of you to work on
 
-I've put the shared review workflow in place. I can sign in, save a draft, come back to it, and complete it so the employee can read the result. I need you to build the four features below around that workflow.
+I've put the shared review workflow in place. I can sign in, save a draft, come back to it, and complete it so the employee can read the result. Govinda's dashboard and Ahmet's assignment/reassignment work are now on `main`. I need us to keep those working while the form and PDF features are finished.
 
 Double-click `start_platform.bat` to get running. All demo passwords are `ReviewFlow!2026`. I gave each feature its own React file, route file, shared helpers, and test file so we can work without constantly editing the same files. Please keep the existing review editor working and check access on the server in every new endpoint.
 
-For our shared database, use the private `.env` block I send you and have your public IP approved first. I put the setup and two-laptop draft check in the [README](../README.md#check-that-both-laptops-share-the-same-reviews). After packages are installed, `npm run check:shared` checks your connection without changing records. Atlas credentials connect the database; the demo accounts above sign into the app.
+For our shared database, use the private `.env` block I send you and have your public IP approved first. I put the [setup in the README](../README.md#shared-database-setup). After packages are installed, `npm run check:shared` checks your connection without changing records. Atlas credentials connect the database; the demo accounts above sign into the app.
 
 ## My part: US-08, US-01, US-02 / UI-01, UI-04
 
@@ -31,29 +31,28 @@ Tasfiah, I need you to build the form creator and editor. I left the form list a
 
 ## Ahmet: US-06/10 / UI-05
 
-Ahmet, I need you to turn the assignment table into a working assign/reassign screen. The sample records are there, but creating them with a seed doesn't count as the HR assignment story.
+Ahmet, your assignment and reassignment workflows are on `main`. I need you to keep the validation, draft carryover, and manager-access checks working as we finish the other features.
 
 - **Open first:** `client/src/pages/Assignments.jsx`; your backend file is `server/src/routes/assignments.js`.
-- **First change:** add employee, manager, and form dropdowns using the existing `getAssignments()` response. Build assignment first, then reassignment for unfinished reviews.
+- **First step:** run the assignment tests and check an HR assignment through both managers' dashboards before changing this workflow.
 - **Account and screen:** `hr@example.test`; `/hr/assignments`. Check the manager side with `matt.manager@example.test` and `riley.manager@example.test`.
 - **What you should see:** Jordan is assigned to my demo manager; Jamie is assigned to Riley. Casey has a completed review and no active one, so you can use that account for a new assignment. Your new review should appear as Assigned. Missing choices, self-review, duplicate active assignments, and completed reassignment must show errors without changing records.
 - **Shared function:** call `validateAssignment({ actor, employee, manager, form, existingReview, session })` in `server/src/services/assignments.js`. Use a transaction. Reassignment must check the current manager/version and increment `Review.version`, so an old editor can't overwrite it. Govinda can use `assignedReviewFilter()` for the updated lists.
-- **Team decision I still need:** do saved drafts carry over or get cleared on reassignment? Check with us before choosing. Record the decision and test it, along with old-manager denial.
 - **Decision (Ahmet):** saved draft answers carry over to the new manager on reassignment, so no work is lost. The old manager loses access right away, and old editor tabs get a version conflict. Tested in `server/test/assignments.test.js`.
-- **How to test:** start with `node --test server/test/assignments.test.js`, then `npm test`. Cover real assign/reassign, missing choices, self-review, duplicates, old/new manager access, completed rejection, and stale editors. Add browser cases in `client/test/assignments.spec.js`.
-- **Follow-up Codex prompt:** "I need US-06/10 in `client/src/pages/Assignments.jsx` and `server/src/routes/assignments.js`. Call `validateAssignment` from `server/src/services/assignments.js`, use transactions, and increment Review.version on reassignment. Reject missing choices, self-review, duplicate active assignments, and completed reassignment. Leave draft carryover as a team decision until answered. Extend `server/test/assignments.test.js` and preserve the existing saveReview permissions. Do not push."
+- **How to test:** run `node --test server/test/assignments.test.js`, then `npm test` and `npx playwright test client/test/assignments.spec.js`. Existing cases cover real assign/reassign, missing choices, self-review, duplicates, old/new manager access, completed rejection, draft carryover, and stale editors.
+- **Follow-up Codex prompt:** "Maintain US-06/10 in `client/src/pages/Assignments.jsx` and `server/src/routes/assignments.js`. Keep validateAssignment, transactional writes, Review.version checks, draft carryover, and old-manager denial working. Run `server/test/assignments.test.js` and `client/test/assignments.spec.js` alongside the existing review workflow. Do not push."
 
 ## Govinda: US-04 / UI-03/07/08
 
-Govinda, I need you to build the full assigned-review dashboard. My Home page currently has a shortcut to one unfinished review; you can link your list to that same editor.
+Govinda, your assigned-review dashboard is on `main`. I need you to keep the own-review list, editor links, empty state, retry, access denial, and response-time checks working as the other features come in.
 
 - **Open first:** `client/src/pages/ManagerDashboard.jsx`; your backend file is `server/src/routes/dashboard.js`.
-- **First change:** replace the 501 placeholder with a query for the signed-in manager's reviews. Return employee name, status, and review ID, then render the list.
+- **First step:** run the dashboard tests, then check the populated and empty manager accounts before changing the screen.
 - **Account and screen:** `/manager/reviews`; `matt.manager@example.test` for an assignment, `riley.manager@example.test` for a different manager, and `empty.manager@example.test` for no assignments.
 - **What you should see:** only that manager's assignments, with Assigned/In progress/Completed status. I need an empty message, a load-error screen with **Try again**, and access denied for another manager's review. Don't leave an old or incorrect list visible after a load failure.
 - **Shared function:** use `assignedReviewFilter(user)` in `server/src/permissions.js` and `getAssignedReviews()` in `client/src/api.js`. Link unfinished reviews to `/reviews/${review._id}/edit` and completed reviews to `/reviews/${review._id}`. Use the shared `AccessDenied` component for 403 responses. Keep the manager's own employee result under `/employee/results`.
-- **How to test:** start with `node --test server/test/dashboard.test.js`, then `npm test`. Add list, empty, retry, and denied-link cases; browser cases go in `client/test/dashboard.spec.js`. For NFR-03, I need 20 loads with 50 assignments, with at least 19 finishing under two seconds.
-- **Follow-up Codex prompt:** "I need US-04 in `client/src/pages/ManagerDashboard.jsx` and `server/src/routes/dashboard.js`. Use assignedReviewFilter from `server/src/permissions.js` and getAssignedReviews from `client/src/api.js`. Build own-only names/statuses, empty, load-error/retry, and denied states. Link unfinished reviews to the existing `/reviews/:id/edit` editor. Extend `server/test/dashboard.test.js` and add browser/timing checks. Do not push."
+- **How to test:** run `node --test server/test/dashboard.test.js`, then `npm test` and `npx playwright test client/test/dashboard.spec.js`. The API suite includes 20 loads with 50 assignments, with at least 19 finishing under two seconds.
+- **Follow-up Codex prompt:** "Maintain US-04 in `client/src/pages/ManagerDashboard.jsx` and `server/src/routes/dashboard.js`. Keep assignedReviewFilter, getAssignedReviews, the existing review links, and the empty/retry/denied states working. Run `server/test/dashboard.test.js` and `client/test/dashboard.spec.js`, including the NFR-03 timing check. Do not push."
 
 ## Lucille: US-03/07 / UI-06/09
 

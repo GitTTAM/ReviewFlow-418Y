@@ -85,7 +85,7 @@ I use this read-only connection check after packages are installed:
 npm run check:shared
 ```
 
-It reads the migration marker and account/review counts. It never seeds, migrates, or resets the database, and it keeps connection details out of its output. It checks the database connection; the two-laptop draft test in the README checks that both running apps use the same saved records.
+It reads the migration marker and account/review counts. It never seeds, migrates, or resets the database, and it keeps connection details out of its output. After it passes, use the README walkthroughs to check the review editor, dashboard, and assignments.
 
 I run the first database setup once, with database-scoped `readWrite` and `dbAdmin` privileges so the migration can create indexes and validators:
 
