@@ -40,3 +40,7 @@ export const getForms = () => apiRequest("/hr/forms");
 export const getAssignments = () => apiRequest("/hr/assignments");
 export const getAssignedReviews = () => apiRequest("/manager/reviews");
 export const getEmployeeResults = () => apiRequest("/employee/results");
+export const createAssignment = (payload) =>
+  apiRequest("/hr/assignments", { method: "POST", body: payload });
+export const reassignReview = (id, payload) =>
+  apiRequest(`/hr/assignments/${id}`, { method: "POST", body: payload });
