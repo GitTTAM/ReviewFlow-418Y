@@ -42,6 +42,10 @@ assignmentsRouter.post("/", async (req, res) => {
     const manager = await findOrNull(User, managerId, session);
     const form = await findOrNull(ReviewForm, formId, session);
     await validateAssignment({ actor: req.user, employee, manager, form, session });
+
+    // This prevent the form from being edited during assignment.
+    await ReviewForm.updateOne({ _id: form._id }, { $inc: { __v: 1 } }, { session });
+
     [created] = await Review.create(
       [{ employee: employee._id, manager: manager._id, form: form._id, status: "Assigned" }],
       { session },
