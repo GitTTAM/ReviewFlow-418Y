@@ -42,7 +42,7 @@ These are automated observations on the final code, not claims that the video ha
 | NFR-08 — five completed reviews reject changed answers | API completes five samples and rejects manager/HR/changed-ID writes; answers remain unchanged. | Pass in automated checks |
 | NFR-09 — record distinct completing managers and dates; employee sees them | API checks five finals involving three managers and employee-readable metadata; browser verifies final result. | Pass in automated checks |
 
-Final hand-in still needs the report, each person's own contribution account, a roughly 10-minute narrated team video, the matching commit/release link, instructor/TA repository access, and the Brightspace upload. README has the checklist and deadline. I haven't uploaded or published submission files.
+Final hand-in still needs the report, each person's own contribution account, a roughly 10-minute narrated team video, the matching commit/release link, instructor/TA repository access, and the Brightspace upload. The assignment has the submission requirements and deadline. I haven't uploaded or published submission files.
 
 ## December 1, 2026 — employee results and PDFs on main
 

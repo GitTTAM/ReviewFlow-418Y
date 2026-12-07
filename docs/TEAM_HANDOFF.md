@@ -1,6 +1,6 @@
 # What I need each of you to work on
 
-All five parts are now on `main`, including Tasfiah's form creation and editing from PR #4. I keep these cards as our map of feature files and tests. Our next step is final verification, the report, and the 10-minute team recording. Use the current status and submission checklist in [README](../README.md).
+All five parts are now on `main`, including Tasfiah's form creation and editing from PR #4. I keep these cards as our map of feature files and tests. Our next step is final verification, the report, and the 10-minute team recording. Use the current app status and setup in [README](../README.md).
 
 Double-click `start_platform.bat` to get running. All demo passwords are `ReviewFlow!2026`. I gave each feature its own React file, route file, shared helpers, and test file so we can work without constantly editing the same files. Please keep the existing review editor working and check access on the server in every new endpoint.
 

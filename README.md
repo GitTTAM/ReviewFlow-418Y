@@ -190,18 +190,3 @@ I've recorded the verified results in [VERIFICATION.md](docs/VERIFICATION.md). I
 Normal Start and Clear Ports keep your saved work. If you need the original sample reviews back, I put the [explicit reset steps in DEVELOPMENT.md](docs/DEVELOPMENT.md#resetting-the-demo).
 
 **Reset deletes the local demo accounts, reviews, answers, PDF records, and sessions. It is not needed for normal startup.**
-
-## Final submission — Milestone 5
-
-The assignment targets **about 90% of the planned MVP stories**. I count a story only when its full M2 acceptance criteria work in the running app. Stretch stories stay separate.
-
-Before we submit, I need us to check these items:
-
-- [ ] **Report:** `Team02- Final Report.pdf`. Include the project/team names, overview, changes since M4, and a story table grouped by role with M2 IDs, descriptions, Complete/Incomplete status, fraction, percentage, and any scope changes. Say what is missing or unverified; list stretch goals separately.
-- [ ] **Design and evidence:** explain the stack and component connections, changes since M3, and updated diagrams/screens. Reference unchanged artifacts by name or ID. For **UC-01 through UC-05**, give the action/input, expected result, observed result, and pass/fail, including validation/failure cases. For **every NFR**, include its ID, target, method, and actual result; mark anything untested **Unverified** with a reason.
-- [ ] **Contributions:** describe our joint work and have each person write their own contribution account with relevant IDs. Keep the required split: **25% joint + 15% each** for me, Tasfiah, Ahmet, Govinda, and Lucille = **100%**.
-- [ ] **Video:** `Team02- Final Demo`, approximately **10 minutes**. Everyone says their name and shows/explains their contribution. Show actions and results with use-case/story IDs, at least one validation or failure case and its effect on saved data, and where any incomplete critical workflow stops. Use the [final demo outline](docs/DEMO_OUTLINE.md).
-- [ ] **Matching code:** after final checks, run `git rev-parse HEAD` and put that exact GitHub commit link (or a matching release tag) in the report. Record the demo from that version. Give the instructor and TA repository access.
-- [ ] **Upload:** one of us submits both the report PDF and narrated video on Brightspace. Keep credentials and the supplied assignment/report PDFs out of Git.
-
-**Due Monday, December 7, 2026. The assignment allows submission without penalty through Thursday, December 10 at 11:59 p.m.** These checkboxes track the hand-in work; passing app tests doesn't mean the report, recording, access, or upload is finished.
