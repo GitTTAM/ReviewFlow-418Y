@@ -2,6 +2,48 @@
 
 I kept ReviewFlow in `418Y Review flow` and left the PA4 reference source alone. These checks cover the MERN app. I keep `matt/reviewflow-work` as my personal branch and update `main` with the verified changes.
 
+## December 7, 2026 — final application check
+
+I checked current GitHub `main` at `889b03f`, which includes Tasfiah's PR #4 (`a02698d`). The supplied final-submission PDF stays outside Git. These results replace the earlier eight-story snapshot; the older entries below remain a history of those runs.
+
+- `npm ci --no-audit --no-fund`: installed the lockfile dependencies in a separate clean copy. Node.js was **24.15.0**.
+- `npm test`: **50 passed, 0 failed**, about 93 seconds including the first MongoDB download. The form cases include actual create/edit saves, missing fields, dropdown validation, HR-only access, in-use protection, failed-save rollback, and concurrent assignment.
+- `npm run test:browser -- --max-failures=1`: **14 passed, 0 failed**, about 30 seconds. Chromium headless shell was build 1234. This includes the three form browser cases alongside the manager, dashboard, assignment, and PDF workflows.
+- A separate isolated HTTP check edited a form's name, question text, and dropdown options, reloaded them, then tried missing-name and missing-question edits. Both invalid saves returned 400 and left the entire saved form unchanged.
+- `npm run build` passed. The first formatting check flagged Windows CRLF line endings; `npm run format` followed by `npm run format:check` passed, with no normalized Git source-code changes.
+- `npm run test:launcher`: **9 passed, 0 failed**, about 119 seconds. It checked prerequisite setup, saved-draft stop/restart, cleanup ownership, explicit fresh-demo backups, junction/in-use database protection, shared instances seeing the same saved draft, and private connection-failure output. The launcher used its own ports and local test data; browser auto-opening was disabled for those checks.
+- My first browser attempt used a copy inside `.local`; Express's file-serving rules returned a login-page 404 there. I stopped that run and moved only my isolated copy to a normal folder. The successful full rerun used the same application code. The original checkout's missing files were left untouched, and no shared Atlas records were changed.
+
+US-05 and US-09 now satisfy their M2 criteria in the running app. I verified **10/10 MVP stories (100%)**: US-01 through US-10. The MVP denominator is unchanged; stretch stories US-11/12/13 remain Incomplete and excluded. A passing MVP count does not certify untested NFRs or finish the report/video submission.
+
+### Critical use-case results
+
+These are automated observations on the final code, not claims that the video has been recorded.
+
+| M2 ID | Input/action | Expected and observed result | Status / evidence |
+| --- | --- | --- | --- |
+| UC-01 | Manager saves text/dropdown draft, reopens, attempts invalid completion, then completes; inject failed save. | Draft persists; missing answer/discussion identified without clearing entries; success locks answers and saves manager/time; failed transaction preserves the old snapshot. | Pass — `workflow.test.js`, `workflow.spec.js` |
+| UC-02 | Load own manager list, empty list, failed load/retry, and another manager's link. | Names/statuses and own-review links appear; empty state is clear; retry recovers; unrelated access is denied. | Pass — `dashboard.test.js`, `dashboard.spec.js` |
+| UC-03 | HR creates/edits forms with text/dropdown questions; try missing fields, in-use edits, concurrent assignment, and failed question write. | Valid definitions persist and appear in list; invalid or failed saves leave saved definition unchanged; used forms cannot change. | Pass — `forms.test.js`, `forms.spec.js`, focused HTTP check |
+| UC-04 | HR assigns and reassigns; try missing choices, self-review, duplicate active review, completed reassignment, and stale editor. | Actual assignment updates manager lists; reassignment keeps draft and revokes old access; invalid actions leave saved data intact. | Pass — `assignments.test.js`, `assignments.spec.js` |
+| UC-05 | HR uploads valid/invalid PDF to a completed review, injects failed storage, retries, and opens it as HR/employee/unrelated employee. | Only completed reviews accept one PDF; authorized readers open it; invalid/failed upload adds nothing; unrelated link is denied. | Pass — `employee-pdf.test.js`, `employee-pdf.spec.js` |
+
+### Nonfunctional results and limits
+
+| M2 ID / target | Method and observed result | Status |
+| --- | --- | --- |
+| NFR-01 — role/record privacy, including direct links | API/browser cases use HR, multiple managers/employees, and unauthenticated requests; forbidden reads, edits, and PDF access are rejected. | Pass in automated checks |
+| NFR-02 — ten saved reviews survive refresh, sign-out/restart; failure keeps old answers | API covers ten saved drafts, fresh sessions, transaction rollback, and app/database reconnect; browser covers reopen and failed save. Ten records through every real process-restart condition have not all been compared in this final run. | Partially verified; full M2 scenario Unverified |
+| NFR-03 — 50 assignments; at least 19 of 20 list loads under two seconds | Isolated API timing test passes that threshold. End-to-end time until names/statuses render, and actual shared-network timing, have not been measured. | API target passed; full UI timing Unverified |
+| NFR-04 — finish UC-01 with keyboard only and visible focus | No complete keyboard-only manual walkthrough on final version. | Unverified |
+| NFR-05 — UC-01 through UC-05 in latest Chrome, Firefox, Edge | Chromium headless shell passed 14 cases; three-current-browser matrix not run. | Unverified |
+| NFR-06 — five invalid inputs show useful errors without losing entries | Browser cases exercise login, missing assignment choices, duplicate assignment, missing form name/questions/options, and missing completion fields; relevant typed entries remain. | Pass in automated checks |
+| NFR-07 — HR/manager/employee expire after 15 minutes inactive | API clock crosses 900,000 ms for every role; requests require sign-in. Browser clock test hides private UI. Real 15-minute waiting trials not run. | Automated checks passed; wall-clock trial Unverified |
+| NFR-08 — five completed reviews reject changed answers | API completes five samples and rejects manager/HR/changed-ID writes; answers remain unchanged. | Pass in automated checks |
+| NFR-09 — record distinct completing managers and dates; employee sees them | API checks five finals involving three managers and employee-readable metadata; browser verifies final result. | Pass in automated checks |
+
+Final hand-in still needs the report, each person's own contribution account, a roughly 10-minute narrated team video, the matching commit/release link, instructor/TA repository access, and the Brightspace upload. README has the checklist and deadline. I haven't uploaded or published submission files.
+
 ## December 1, 2026 — employee results and PDFs on main
 
 I merged Lucille's PR #3 into `main` as `f2a44ba`, then synced `matt/reviewflow-work`. I left classmates' branches untouched and kept my existing verification file during conflict resolution. The results below come from my checks of the integrated code.
@@ -131,7 +173,7 @@ I rewrote the README and handoff in my voice, expanded the CSS/React/shared serv
 - Complete keyboard-only workflow, visible focus/error-link order, screen reader behavior, and small-screen usability inspection.
 - Real elapsed 15-minute idle session per role. Automated clock tests prove code paths, not a wall-clock waiting trial.
 - Dashboard timing over the actual shared network and a manual keyboard/screen-reader pass. The isolated NFR-03 API timing check now passes.
-- Teammate acceptance tests for form creation/editing. Employee/PDF API and browser suites now pass; I still need to check PDF viewing in Chrome, Firefox, and Edge and verify a new upload across two physical laptops.
+- Final form creation/editing API and browser checks now pass. I still need the manual browser/accessibility checks and PDF viewing across two physical laptops.
 - Final integrated story accounting, contributions, report export, 3–5 minute recording and Brightspace upload.
 
-**Current verified story count: 8/10 (80%) — US-01, US-02, US-03, US-04, US-06, US-07, US-08, US-10.** US-05 and US-09 remain Incomplete. Real PDF upload/download now works; seeded forms still do not prove form creation or editing.
+**Current verified story count: 10/10 (100%) — US-01 through US-10.** Actual form creation/editing now passes alongside the other workflows. Stretch stories remain excluded, and the final NFR/manual limits are listed above.

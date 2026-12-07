@@ -1,21 +1,17 @@
-# My 4–5 minute demo outline
+# Our 10-minute final demo
 
-I've verified **8/10 MVP stories** on `main`: US-01, US-02, US-03, US-04, US-06, US-07, US-08, and US-10. This walkthrough includes Govinda's dashboard, Ahmet's assignments, and Lucille's employee results and PDFs.
+I want everyone to say their name and show their own feature. We'll use the same code commit as the final report, with story and use-case IDs in the narration or captions. This replaces the earlier Milestone 4 outline.
 
-Before recording, I'll use a separate local demo with the README accounts so I can repeat the walkthrough without changing the team's shared records. I'll have HR, manager, and employee browser profiles ready, plus a fictional PDF under 10 MB. Casey needs no active review, and Jordan's review needs to be unfinished. I'll identify each story by ID as I show it.
+Before recording, I'll prepare a separate local demo so we don't change the team's shared records. I'll have HR, manager, and employee browser profiles ready, plus a fictional PDF under 10 MB. Jordan's review needs to be unfinished; Casey needs no active review. I'll keep the test results ready and record the commit from `git rev-parse HEAD`.
 
-| Time | Story | What I'll do | Visible result |
+| Time | Person / IDs | Action | What the viewer should see |
 | --- | --- | --- | --- |
-| 0:00–0:20 | US-08 | I'll show a wrong-password error, then sign in as HR. | Failed sign-in stays on the login screen; successful sign-in shows HR navigation. |
-| 0:20–0:50 | US-06 | In Assignments, I'll choose Casey, my demo manager, and Team growth review, then click Assign review. | Save confirmation and a new Assigned review in the manager's list. This is a real HR action. |
-| 0:50–1:15 | US-10 | I'll reassign Casey's unfinished review to Riley. | Casey disappears from my manager's list and appears in Riley's. The old manager's direct link is denied. I'll point out that saved drafts carry over. |
-| 1:15–1:40 | US-04 | I'll show Assigned reviews, its employee names/statuses and working editor link, then the empty-manager account. | Each manager sees their own list; the empty account shows No assigned reviews. |
-| 1:40–2:20 | US-01 | As my demo manager, I'll open Jordan's review, enter text and a rating, leave the goal blank, and save. I'll sign out and back in. | Actual questions, save confirmation, and saved answers after reopening. |
-| 2:20–2:40 | US-03 privacy | I'll check Jordan's results and paste the draft link in the employee profile. | No completed result; direct access to the draft is denied. |
-| 2:40–3:20 | US-02 | I'll try to complete with the goal blank and discussion unchecked, then correct both and complete. | Both errors appear without losing my text; completion shows the manager, timestamp, discussion confirmation, and locked answers. |
-| 3:20–3:40 | US-03 | I'll refresh Jordan's My results and open Read result. | The completed answers, reviewer, and date are immediately readable without a PDF. |
-| 3:40–4:15 | US-07 | As HR, I'll open Jordan's Completed review from Assignments, choose my fictional PDF, and click Upload PDF, then Open signed PDF. | PDF uploaded confirmation and a working authorized PDF link. |
-| 4:15–4:35 | US-03 with PDF | As Jordan, I'll refresh My results and open the PDF. I'll try the same link as Casey. | Jordan can open the file; Casey gets access denied. Answers remain locked. |
-| 4:35–4:55 | Regression evidence | I'll show the 43 passing API tests and 11 passing browser tests, including failed saves, upload retry, and access checks. | I'll state 8/10, with form creation and editing still remaining. |
+| 0:00–2:00 | My part — US-08/01/02, UC-01 | I'll introduce ReviewFlow and my contribution, sign in as my demo manager, open Jordan's review, and save text/dropdown answers with the goal blank. I'll reopen after signing out, try completion, then fix the missing goal and discussion confirmation. | Saved answers survive a fresh login. Both completion errors appear without clearing other answers. Successful completion shows reviewer/time/discussion and locks the answers. |
+| 2:00–4:00 | Govinda — US-04, UC-02 | I want Govinda to show the manager's assigned list, names/statuses, editor/result links, and the empty-manager account. Then show retry and another manager's denied direct link. | Only the manager's own assignments appear; Completed reviews open read-only. Empty, failed-load, retry, and denied states are clear. |
+| 4:00–6:00 | Tasfiah — US-05/09, UC-03 | I want Tasfiah to create a named form with text/dropdown questions, edit an unused form's name/questions/options, and reload the list. Try a blank-name save and an in-use form. | Real saved changes appear after reload. Validation keeps the saved definition and typed entries. Forms already used by a review stay protected. |
+| 6:00–8:00 | Ahmet — US-06/10, UC-04 | I want Ahmet to assign Casey to a manager using a real form, show the manager's new Assigned review, and reassign it to Riley. Show a duplicate-active or self-review rejection and completed-review reassignment rejection. | Real HR saves update the lists. Invalid actions change nothing. Draft carryover is preserved, and the old manager loses access after reassignment. |
+| 8:00–10:00 | Lucille — US-03/07, UC-05 | I want Lucille to show an employee's completed result without a PDF, then attempt an invalid HR upload before uploading the fictional PDF to Jordan's completed review. Open it as HR and Jordan; try the same link as Casey. Finish with current test evidence and honest remaining checks. | Feedback includes reviewer/date and stays readable without a PDF. Invalid upload adds nothing; successful upload opens for authorized users and denies Casey. Everyone's name/contribution has appeared. |
 
-US-05 and US-09 remain incomplete on `main`; seeded forms don't prove creation or editing. Stretch stories stay separate. Before submission, I'll make sure each person has written their own contribution statement and every completed story appears in the recording.
+The recording needs at least one visible failure and its effect on saved data; the plan includes several. If a workflow fails during final verification, I'll show where it stops and mark it Incomplete in the report. I won't count stretch stories in the MVP total.
+
+Before upload, I'll check the video is about 10 minutes, every completed critical workflow has an action and visible result, the report points to the matching commit/release, and the instructor and TA can open the repository. One of us uploads both `Team02- Final Report.pdf` and `Team02- Final Demo` on Brightspace.

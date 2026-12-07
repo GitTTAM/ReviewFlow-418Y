@@ -1,6 +1,6 @@
 # What I need each of you to work on
 
-I've put the shared review workflow in place. I can sign in, save a draft, come back to it, and complete it so the employee can read the result. Govinda's dashboard, Ahmet's assignments, and Lucille's employee/PDF workflow are now on `main`. I've verified 8/10 MVP stories. I need us to keep those working while Tasfiah finishes form creation and editing.
+All five parts are now on `main`, including Tasfiah's form creation and editing from PR #4. I keep these cards as our map of feature files and tests. Our next step is final verification, the report, and the 10-minute team recording. Use the current status and submission checklist in [README](../README.md).
 
 Double-click `start_platform.bat` to get running. All demo passwords are `ReviewFlow!2026`. I gave each feature its own React file, route file, shared helpers, and test file so we can work without constantly editing the same files. Please keep the existing review editor working and check access on the server in every new endpoint.
 
@@ -19,15 +19,15 @@ I'm handling sign-in, saving drafts, and completing reviews. I also added the ba
 
 ## Tasfiah: US-05/09 / UI-02
 
-Tasfiah, I need you to build the form creator and editor. I left the form list and sample questions ready for you.
+Tasfiah, your form creator and editor are on `main`. I need you to keep create/edit saves, validation, and protection for forms already in use working during final checks.
 
 - **Open first:** `client/src/pages/FormBuilder.jsx`; your backend file is `server/src/routes/forms.js`.
-- **First change:** add name and question fields using **Unused practice form**, then wire up create/edit saves. Support text questions and dropdown options. Keep typed entries when validation fails.
+- **First step:** run your API and browser tests, then try creating a form with text and dropdown questions and editing **Unused practice form** in a separate local demo.
 - **Account and screen:** `hr@example.test`; `/hr/forms` and `/hr/forms/:id`.
-- **What you should see:** **Team growth review** is in use; **Unused practice form** is editable once your controls work. Valid changes should appear in the list. Missing names/questions should show errors. An in-use form must keep its original definition.
+- **What you should see:** **Create Form** and **Edit Form** save valid names and questions to the list. Missing names/questions show errors without losing typed entries. **Team growth review** is in use and cannot be edited; **Unused practice form** is editable until assigned.
 - **Shared function:** call `validateFormDefinition({ actor, name, questions, existingFormId, session })` in `server/src/services/formDefinitions.js`. Use `getForms()` / `apiRequest()` in `client/src/api.js`. Save the form and questions in one transaction, and protect against an assignment arriving during an edit.
-- **How to test:** start with `node --test server/test/forms.test.js`, then `npm test`. I need successful create/edit, missing fields, dropdown validation, non-HR denial, in-use protection, and failed-save rollback covered. Add browser cases in `client/test/forms.spec.js`.
-- **Follow-up Codex prompt:** "I need US-05/09 implemented in `client/src/pages/FormBuilder.jsx` and `server/src/routes/forms.js`. Call `validateFormDefinition` from `server/src/services/formDefinitions.js` inside atomic writes. Use hr@example.test and Unused practice form. Protect forms already used by any review, including concurrent assignment. Extend `server/test/forms.test.js` and keep the existing review workflow passing. Do not push."
+- **How to test:** run `node --test server/test/forms.test.js`, then `npm test` and `npx playwright test client/test/forms.spec.js`. Keep successful create/edit, missing fields, dropdown validation, non-HR denial, in-use protection, concurrent assignment, and failed-save rollback covered.
+- **Follow-up Codex prompt:** "Maintain US-05/09 in `client/src/pages/FormBuilder.jsx` and `server/src/routes/forms.js`. Keep validateFormDefinition, atomic form/question writes, missing-field validation, and protection against concurrent assignment working. Run `server/test/forms.test.js` and `client/test/forms.spec.js` with the existing review workflow. Use hr@example.test in a local demo. Do not push."
 
 ## Ahmet: US-06/10 / UI-05
 
